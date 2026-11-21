@@ -36,7 +36,14 @@ timeline that scrubs on the recorded event times.
 python examples/replay_trace.py                                # committed sample: producer + 3 workers
 python examples/replay_trace.py examples/demo_lock_trace.json  # committed sample: locks + detected deadlock
 python examples/replay_trace.py path/to/your_trace.json        # any Chrome trace
+python examples/replay_trace.py trace.json --format chrome     # force the format
 ```
+
+Every format is loaded by an adapter (`rvdebugger/adapters/`) into a common
+`TraceEvent` model, so the analyses (lock holding, waits, deadlocks) and the
+3D renderer don't depend on the format. Chrome JSON is the only adapter so far;
+more are tracked in issue #10. Events with a `group` (process, service, host)
+are drawn on their own plane.
 
 ### Getting sample data
 

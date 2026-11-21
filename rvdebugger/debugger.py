@@ -21,7 +21,9 @@ class VisualDebugger:
       for call-stack depth.
     * **Y** is the per-thread timeline (``step_id * step_spacing``), with an
       optional duration bar per step.
-    * **Z** lifts lock pins above the execution plane.
+    * **Z** lifts lock pins above the execution plane. Steps with a
+      ``group`` (process, service, host) sit on that group's plane, stacked
+      ``group_spacing`` apart below the first group's plane (``z = 0``).
 
     Every step also stamps the ``timeline`` Rerun timeline (default
     ``trace_time``) with the step's timestamp, so the viewer's time scrubber
@@ -42,7 +44,7 @@ class VisualDebugger:
     def __init__(self, *, entity_prefix="thread", step_color_fn=None,
                  step_delay=0.1, thread_spacing=4.0, step_spacing=2.0,
                  mutex_lane_x=2.0, depth_indent=0.6, duration_scale=1.0,
-                 timeline="trace_time"):
+                 group_spacing=6.0, timeline="trace_time"):
         self.entity_prefix = entity_prefix
         self.step_color_fn = step_color_fn or style.default_step_color
         self.step_delay = step_delay
@@ -51,12 +53,14 @@ class VisualDebugger:
         self.mutex_lane_x = mutex_lane_x
         self.depth_indent = depth_indent
         self.duration_scale = duration_scale
+        self.group_spacing = group_spacing
         self.timeline = timeline  # Rerun timeline name; None disables it
 
         self.steps = []
         self.current_step = defaultdict(int)  # next step id per thread
         self._last_step = {}                  # last StepNode per thread
         self._lane = {}                       # thread id -> 0-based lane index
+        self._group = {}                      # group -> 0-based plane index
         self._watch = defaultdict(dict)       # thread id -> merged state vars
         self.pending_locks = {}               # f"{tid}_{lock}" -> step index
         self.mutex = threading.Lock()
@@ -65,7 +69,8 @@ class VisualDebugger:
 
     def add_step(self, thread_id, function_name, *, has_lock=False,
                  lock_acquired=False, lock_released=False, lock_name="mutex1",
-                 timestamp=None, depth=0, duration=None, state=None):
+                 timestamp=None, depth=0, duration=None, state=None,
+                 group=None):
         """Record and draw one execution step for ``thread_id``.
 
         ``thread_id`` may be any hashable value (e.g. a real OS TID); each id
@@ -75,10 +80,14 @@ class VisualDebugger:
         clock. ``depth`` indents the step within its lane (call depth),
         ``duration`` (seconds) draws a cost bar along the timeline axis, and
         ``state`` (a dict) is shown in the step label as ``key=value`` pairs.
+        ``group`` (any hashable, e.g. a process or service name) places the
+        step on that group's plane; planes are assigned in first-seen order,
+        so single-group scenes keep ``z = 0``.
         Returns the created :class:`StepNode`.
         """
         with self.mutex:
             lane = self._lane.setdefault(thread_id, len(self._lane))
+            plane = self._group.setdefault(group, len(self._group))
             step_id = self.current_step[thread_id]
             self.current_step[thread_id] += 1
 
@@ -88,6 +97,7 @@ class VisualDebugger:
                 function_name=function_name,
                 x=lane * self.thread_spacing + depth * self.depth_indent,
                 y=step_id * self.step_spacing,
+                z=0.0 - plane * self.group_spacing,  # avoid -0.0 on the first plane
                 timestamp=time.time() if timestamp is None else timestamp,
                 has_lock=has_lock,
                 lock_acquired=lock_acquired,
@@ -96,6 +106,7 @@ class VisualDebugger:
                 depth=depth,
                 duration=duration,
                 state=state,
+                group=group,
             )
             self.steps.append(step)
 
@@ -185,7 +196,7 @@ class VisualDebugger:
         rr.log(
             entity,
             rr.Points3D(
-                positions=[[step.x, step.y, 0.0]],
+                positions=[[step.x, step.y, step.z]],
                 radii=[0.3],
                 colors=[self.step_color_fn(step)],
                 labels=[self._step_label(step)],
@@ -200,7 +211,7 @@ class VisualDebugger:
         rr.log(
             f"{self._thread_path(step.thread_id)}/duration_{step.step_id}",
             rr.Boxes3D(
-                centers=[[step.x, step.y + length / 2, 0.0]],
+                centers=[[step.x, step.y + length / 2, step.z]],
                 sizes=[[0.16, length, 0.16]],
                 colors=[self.step_color_fn(step)],
             ),
@@ -211,7 +222,7 @@ class VisualDebugger:
         rr.log(
             f"{self._thread_path(step.thread_id)}/flow_{prev_step.step_id}_{step.step_id}",
             rr.LineStrips3D(
-                strips=[[[prev_step.x, prev_step.y, 0.0], [step.x, step.y, 0.0]]],
+                strips=[[[prev_step.x, prev_step.y, prev_step.z], [step.x, step.y, step.z]]],
                 colors=[[100, 149, 237]],  # cornflower blue
                 radii=[0.02],
             ),
@@ -219,7 +230,7 @@ class VisualDebugger:
 
     def _visualize_lock_pin(self, step, *, is_acquire):
         """Draw the elevated lock pin and the Z-line tying it to the step."""
-        pin_z = style.mutex_height(step.lock_name)
+        pin_z = step.z + style.mutex_height(step.lock_name)
         path = self._thread_path(step.thread_id)
         verb = "LOCK" if is_acquire else "RELEASE"
 
@@ -235,7 +246,7 @@ class VisualDebugger:
         rr.log(
             f"{path}/z_line_{step.step_id}",
             rr.LineStrips3D(
-                strips=[[[step.x, step.y, 0.0], [step.x, step.y, pin_z]]],
+                strips=[[[step.x, step.y, step.z], [step.x, step.y, pin_z]]],
                 colors=[[128, 128, 128]],
                 radii=[0.03],
             ),
@@ -251,12 +262,12 @@ class VisualDebugger:
         acquire_step = self._acquire_for(release_step)
         if acquire_step is None:
             return
-        pin_z = style.mutex_height(release_step.lock_name)
+        height = style.mutex_height(release_step.lock_name)
         rr.log(
             f"pin_connection_{acquire_step.step_id}_{release_step.step_id}",
             rr.LineStrips3D(
-                strips=[[[acquire_step.x, acquire_step.y, pin_z],
-                         [release_step.x, release_step.y, pin_z]]],
+                strips=[[[acquire_step.x, acquire_step.y, acquire_step.z + height],
+                         [release_step.x, release_step.y, release_step.z + height]]],
                 colors=[style.mutex_color(release_step.lock_name)],
                 radii=[0.08],
             ),
@@ -271,13 +282,14 @@ class VisualDebugger:
 
         mutex_x = self.mutex_lane_x
         mutex_y = (acquire_step.y + release_step.y) / 2
+        mutex_z = (acquire_step.z + release_step.z) / 2
         color = style.mutex_color(release_step.lock_name)
         tag = f"{acquire_step.step_id}_{release_step.step_id}"
 
         rr.log(
             f"mutex_{release_step.lock_name}_{tag}",
             rr.Boxes3D(
-                centers=[[mutex_x, mutex_y, 0.0]],
+                centers=[[mutex_x, mutex_y, mutex_z]],
                 sizes=[[0.4, 0.4, 0.4]],
                 colors=[color],
                 labels=[f"MUTEX {release_step.lock_name}"],
@@ -286,7 +298,8 @@ class VisualDebugger:
         rr.log(
             f"acquire_to_mutex_{tag}",
             rr.LineStrips3D(
-                strips=[[[acquire_step.x, acquire_step.y, 0.0], [mutex_x, mutex_y, 0.0]]],
+                strips=[[[acquire_step.x, acquire_step.y, acquire_step.z],
+                         [mutex_x, mutex_y, mutex_z]]],
                 colors=[[128, 128, 128]],
                 radii=[0.01],
             ),
@@ -294,7 +307,8 @@ class VisualDebugger:
         rr.log(
             f"mutex_to_release_{tag}",
             rr.LineStrips3D(
-                strips=[[[mutex_x, mutex_y, 0.0], [release_step.x, release_step.y, 0.0]]],
+                strips=[[[mutex_x, mutex_y, mutex_z],
+                         [release_step.x, release_step.y, release_step.z]]],
                 colors=[[128, 128, 128]],
                 radii=[0.01],
             ),

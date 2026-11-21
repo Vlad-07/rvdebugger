@@ -17,6 +17,8 @@ class StepNode:
     event time when replaying a trace. ``depth`` is the call-stack depth,
     ``duration`` the step's cost in seconds (drawn as a bar when set), and
     ``state`` an optional dict of variable values shown in the step label.
+    ``group`` is the process/service/host the step belongs to; ``z`` is the
+    height of that group's plane.
     """
 
     thread_id: int | str
@@ -25,6 +27,7 @@ class StepNode:
     x: float
     y: float
     timestamp: float
+    z: float = 0.0
     has_lock: bool = False
     lock_acquired: bool = False
     lock_released: bool = False
@@ -32,3 +35,4 @@ class StepNode:
     depth: int = 0
     duration: float | None = None
     state: dict | None = None
+    group: object = None

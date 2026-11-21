@@ -42,6 +42,7 @@ torch.profiler, chrome://tracing):
 ```bash
 python examples/replay_trace.py [trace.json]  # defaults to examples/demo_trace.json
 python examples/replay_trace.py examples/demo_lock_trace.json  # locks + deadlock
+python examples/replay_trace.py trace.json --format chrome      # force a format
 # regenerate the committed samples (needs: pip install viztracer):
 python examples/make_trace.py       # producer/consumer workload
 python examples/make_lock_trace.py  # lock lifecycle + detected deadlock
@@ -57,9 +58,9 @@ python ortho_to_3d.py
 
 - PEP 8, 4-space indent, ≤88–100 char lines; imports ordered standard →
   third-party → local; concise docstrings on public functions/classes.
-- **There is no test suite yet.** If adding tests: pytest, in a `tests/`
-  directory mirroring the package structure (e.g. `tests/test_lock.py`), run
-  with `pytest -q`.
+- Tests: pytest, in `tests/` mirroring the package (`tests/test_analysis.py`,
+  `tests/test_chrome_adapter.py`); run with `pytest -q` (`pip install pytest`;
+  `tests/conftest.py` puts the repo root on `sys.path`).
 - Commits: imperative mood, scoped and atomic, e.g.
   `fix(lock): prevent double acquire deadlock`; body explains why over what.
 - New example scripts stay thin (scenario only, shared logic goes in
@@ -75,7 +76,12 @@ rvdebugger/
 │   ├── style.py        # Mutex colors/heights + default step color
 │   ├── debugger.py     # VisualDebugger class
 │   ├── runtime.py      # init_viewer() and run_simulation() helpers
-│   └── trace.py        # Chrome Trace Event JSON loader + replay
+│   ├── events.py       # TraceEvent: format-agnostic trace event model
+│   ├── adapters/       # Trace-format adapters -> TraceEvent (registry + load_trace)
+│   │   └── chrome.py   # Chrome Trace Event JSON adapter
+│   ├── analysis.py     # analyze_locks(): lock holding, waits, deadlocks
+│   └── trace.py        # replay_trace() + load_chrome_trace() compat wrapper
+├── tests/              # pytest suite
 ├── examples/
 │   ├── lock.py         # Two threads with a clean lock lifecycle (good case)
 │   ├── deadlock.py     # Deadlock scenario with opposite lock ordering
@@ -108,7 +114,9 @@ The reusable logic lives here; `examples/` only holds scenario scripts.
   OS TIDs, names); each id is assigned a lane in first-seen order. Every step
   stamps the `trace_time` Rerun timeline with its timestamp — pass
   `timestamp=` (seconds since epoch) to replay recorded traces (with
-  `step_delay=0`), or omit it for wall-clock live runs. `depth=` indents the
+  `step_delay=0`), or omit it for wall-clock live runs. `group=` puts the
+  step on that group's plane (Z offset `-index * group_spacing`, first-seen
+  order; one group = `z = 0`). `depth=` indents the
   step within its lane, `duration=` draws a cost bar along the timeline axis,
   `state=` appends `key=value` pairs to the step label. Threads call
   `add_step` directly (no automatic instrumentation); the call is
@@ -122,13 +130,25 @@ The reusable logic lives here; `examples/` only holds scenario scripts.
   default green/orange step color.
 - **`runtime`**: `init_viewer(...)` (Rerun init + clean Y-up scene) and
   `run_simulation(debugger, *tasks)` (one thread per task function).
-- **`trace`**: `load_chrome_trace(path)` parses Chrome Trace Event Format
-  JSON (`ph: "X"` complete events, `"B"`/`"E"` pairs, `"i"` instants, `"C"`
-  counters; `thread_name` metadata; µs → seconds) into events with call
-  depth recovered from nesting; `replay_trace(debugger, events,
-  min_duration=, max_depth=)` feeds them to `add_step`. Build the debugger
-  with `step_delay=0` for replays. Two conventions bridge what the format
-  lacks:
+- **Trace pipeline**: adapter → `TraceEvent` list → analyses → scene.
+  - **`events.TraceEvent`**: `lane` (thread/goroutine/stream, unique),
+    `name`, `ts`/`dur` (seconds), `depth`, `vars`, `kind` (`span`,
+    `instant`, `counter`, `lock_acquire`/`lock_release`/`lock_blocked`),
+    `group` (process/service/host → its own plane), `lock` (mutex name).
+  - **`adapters`**: registry of formats; `load_trace(path, format=None)`
+    picks by name or sniffs the file's first bytes. New formats:
+    `register(name, load, sniff=...)` in `adapters/__init__.py`.
+  - **`analysis.analyze_locks(events)`**: returns `holding` (event indices
+    drawn as holding a lock), `waits` (blocked wait seconds), and
+    `deadlocks` (index pairs). Format-agnostic.
+  - **`trace.replay_trace(debugger, events, min_duration=, max_depth=)`**:
+    draws events via `add_step` (also accepts the old dict events). Build
+    the debugger with `step_delay=0` for replays.
+- **`adapters.chrome`** (`load_chrome_trace` is a wrapper): parses Chrome
+  Trace Event Format JSON (`ph: "X"` complete events, `"B"`/`"E"` pairs,
+  `"i"` instants, `"C"` counters; `thread_name`/`process_name` metadata;
+  µs → seconds) with call depth recovered from nesting. Two conventions
+  bridge what the format lacks:
   - **Lock markers**: events named `LOCK <mutex>` / `RELEASE <mutex>` /
     `BLOCKED <mutex>` (e.g. viztracer `log_instant`) replay as lock
     operations — pins, spans, mutex boxes — and steps between acquire and
@@ -198,8 +218,9 @@ dimensions and emits a triangle mesh plus feature-edge wireframe;
 - Variable state is **display-only**: `state=` dicts land in step labels;
   there is no state history panel or time-series plotting.
 - Profiler replay has a built-in adapter only for **Chrome Trace Event
-  Format** (`rvdebugger/trace.py`); other formats (speedscope native,
-  collapsed stacks, pprof) would need their own loaders. The format has no
+  Format** (`rvdebugger/adapters/chrome.py`); other formats (Perfetto, OTLP,
+  Go trace, JFR, torch.profiler CUDA lanes — issue #10) plug in as adapters
+  emitting `TraceEvent`s. The format has no
   native lock semantics — lock pins only appear for traces instrumented with
   the `LOCK`/`RELEASE`/`BLOCKED <mutex>` marker convention (see
   `examples/make_lock_trace.py`); plain traces exercise steps, depth,
