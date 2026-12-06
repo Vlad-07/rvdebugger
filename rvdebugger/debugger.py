@@ -139,6 +139,30 @@ class VisualDebugger:
         time.sleep(self.step_delay)  # paced outside the lock so threads overlap
         return step
 
+    def add_link(self, src, dst, *, color=(255, 215, 0), label=None):
+        """Draw a causality arrow from step ``src`` to step ``dst``.
+
+        Used for cross-lane cause → effect edges recorded by traces: a CUDA
+        launch and its kernel, a remote parent span and its child, the
+        goroutine that woke another. The arrow appears on the timeline at the
+        later of the two steps' timestamps.
+        """
+        with self.mutex:
+            if self.timeline is not None:
+                rr.set_time(self.timeline, timestamp=max(src.timestamp, dst.timestamp))
+            tag = re.sub(r"[^\w-]", "_", f"{src.thread_id}_{src.step_id}__"
+                                         f"{dst.thread_id}_{dst.step_id}")
+            rr.log(
+                f"links/{tag}",
+                rr.Arrows3D(
+                    origins=[[src.x, src.y, src.z]],
+                    vectors=[[dst.x - src.x, dst.y - src.y, dst.z - src.z]],
+                    colors=[list(color)],
+                    radii=[0.03],
+                    labels=[label] if label else None,
+                ),
+            )
+
     # -- override hooks ---------------------------------------------------
 
     def on_lock_acquired(self, step):

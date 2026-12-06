@@ -1,0 +1,329 @@
+{
+ "schemaVersion": 1,
+ "deviceProperties": [
+  {
+   "id": 0,
+   "name": "NVIDIA A100-SXM4-40GB",
+   "totalGlobalMem": 42505273344
+  }
+ ],
+ "displayTimeUnit": "ms",
+ "baseTimeNanoseconds": 1765000000000000000,
+ "traceEvents": [
+  {
+   "ph": "M",
+   "name": "process_name",
+   "pid": 4242,
+   "tid": 0,
+   "args": {
+    "name": "python"
+   }
+  },
+  {
+   "ph": "M",
+   "name": "thread_name",
+   "pid": 4242,
+   "tid": 4242,
+   "args": {
+    "name": "thread 4242 (python)"
+   }
+  },
+  {
+   "ph": "M",
+   "name": "process_name",
+   "pid": 0,
+   "tid": 0,
+   "args": {
+    "name": "GPU 0"
+   }
+  },
+  {
+   "ph": "M",
+   "name": "thread_name",
+   "pid": 0,
+   "tid": 7,
+   "args": {
+    "name": "stream 7"
+   }
+  },
+  {
+   "ph": "M",
+   "name": "thread_name",
+   "pid": 0,
+   "tid": 13,
+   "args": {
+    "name": "stream 13"
+   }
+  },
+  {
+   "ph": "X",
+   "cat": "user_annotation",
+   "name": "ProfilerStep#1",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 0.0,
+   "dur": 4000.0,
+   "args": {}
+  },
+  {
+   "ph": "X",
+   "cat": "cpu_op",
+   "name": "aten::copy_",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 100.0,
+   "dur": 300.0,
+   "args": {}
+  },
+  {
+   "ph": "X",
+   "cat": "cuda_runtime",
+   "name": "cudaMemcpyAsync",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 120.0,
+   "dur": 8.0,
+   "args": {
+    "correlation": 1
+   }
+  },
+  {
+   "ph": "X",
+   "cat": "gpu_memcpy",
+   "name": "Memcpy HtoD (Pageable -> Device)",
+   "pid": 0,
+   "tid": 13,
+   "ts": 180.0,
+   "dur": 900.0,
+   "args": {
+    "device": 0,
+    "stream": 13,
+    "correlation": 1
+   }
+  },
+  {
+   "ph": "s",
+   "id": 1,
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 121.0,
+   "cat": "ac2g",
+   "name": "ac2g"
+  },
+  {
+   "ph": "f",
+   "id": 1,
+   "pid": 0,
+   "tid": 13,
+   "ts": 180.0,
+   "cat": "ac2g",
+   "name": "ac2g",
+   "bp": "e"
+  },
+  {
+   "ph": "X",
+   "cat": "cpu_op",
+   "name": "aten::linear",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 500.0,
+   "dur": 900.0,
+   "args": {
+    "Input Dims": [
+     [
+      64,
+      512
+     ],
+     [
+      1024,
+      512
+     ]
+    ]
+   }
+  },
+  {
+   "ph": "X",
+   "cat": "cpu_op",
+   "name": "aten::addmm",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 550.0,
+   "dur": 800.0,
+   "args": {}
+  },
+  {
+   "ph": "X",
+   "cat": "cuda_runtime",
+   "name": "cudaLaunchKernel",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 600.0,
+   "dur": 8.0,
+   "args": {
+    "correlation": 2
+   }
+  },
+  {
+   "ph": "X",
+   "cat": "kernel",
+   "name": "ampere_sgemm_128x64_tn",
+   "pid": 0,
+   "tid": 7,
+   "ts": 1100.0,
+   "dur": 1400.0,
+   "args": {
+    "device": 0,
+    "stream": 7,
+    "correlation": 2
+   }
+  },
+  {
+   "ph": "s",
+   "id": 2,
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 601.0,
+   "cat": "ac2g",
+   "name": "ac2g"
+  },
+  {
+   "ph": "f",
+   "id": 2,
+   "pid": 0,
+   "tid": 7,
+   "ts": 1100.0,
+   "cat": "ac2g",
+   "name": "ac2g",
+   "bp": "e"
+  },
+  {
+   "ph": "X",
+   "cat": "cpu_op",
+   "name": "aten::relu",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 1500.0,
+   "dur": 200.0,
+   "args": {}
+  },
+  {
+   "ph": "X",
+   "cat": "cuda_runtime",
+   "name": "cudaLaunchKernel",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 1550.0,
+   "dur": 8.0,
+   "args": {
+    "correlation": 3
+   }
+  },
+  {
+   "ph": "X",
+   "cat": "kernel",
+   "name": "vectorized_elementwise_kernel<relu>",
+   "pid": 0,
+   "tid": 7,
+   "ts": 2510.0,
+   "dur": 300.0,
+   "args": {
+    "device": 0,
+    "stream": 7,
+    "correlation": 3
+   }
+  },
+  {
+   "ph": "s",
+   "id": 3,
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 1551.0,
+   "cat": "ac2g",
+   "name": "ac2g"
+  },
+  {
+   "ph": "f",
+   "id": 3,
+   "pid": 0,
+   "tid": 7,
+   "ts": 2510.0,
+   "cat": "ac2g",
+   "name": "ac2g",
+   "bp": "e"
+  },
+  {
+   "ph": "X",
+   "cat": "cpu_op",
+   "name": "aten::sum",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 1800.0,
+   "dur": 250.0,
+   "args": {}
+  },
+  {
+   "ph": "X",
+   "cat": "cuda_runtime",
+   "name": "cudaLaunchKernel",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 1850.0,
+   "dur": 8.0,
+   "args": {
+    "correlation": 4
+   }
+  },
+  {
+   "ph": "X",
+   "cat": "kernel",
+   "name": "reduce_kernel<sum>",
+   "pid": 0,
+   "tid": 7,
+   "ts": 2820.0,
+   "dur": 500.0,
+   "args": {
+    "device": 0,
+    "stream": 7,
+    "correlation": 4
+   }
+  },
+  {
+   "ph": "s",
+   "id": 4,
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 1851.0,
+   "cat": "ac2g",
+   "name": "ac2g"
+  },
+  {
+   "ph": "f",
+   "id": 4,
+   "pid": 0,
+   "tid": 7,
+   "ts": 2820.0,
+   "cat": "ac2g",
+   "name": "ac2g",
+   "bp": "e"
+  },
+  {
+   "ph": "X",
+   "cat": "cuda_runtime",
+   "name": "cudaStreamSynchronize",
+   "pid": 4242,
+   "tid": 4242,
+   "ts": 2100.0,
+   "dur": 1300.0,
+   "args": {}
+  },
+  {
+   "ph": "i",
+   "s": "g",
+   "name": "Record Window End",
+   "pid": "",
+   "tid": "",
+   "ts": 4100.0
+  }
+ ],
+ "traceName": "demo_torch_trace.json"
+}

@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Go converter build output (tools/gotrace2rvd)
+tools/gotrace2rvd/gotrace2rvd
+tools/gotrace2rvd/gotrace2rvd.exe

@@ -1,0 +1,235 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "frontend"
+      }
+     },
+     {
+      "key": "host.name",
+      "value": {
+       "stringValue": "frontend-0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "demo"
+     },
+     "spans": [
+      {
+       "traceId": "5b8efff798038103d269b633813fc60c",
+       "spanId": "a000000000000001",
+       "name": "GET /checkout",
+       "kind": 2,
+       "startTimeUnixNano": "1765000000000000000",
+       "endTimeUnixNano": "1765000000120000000",
+       "attributes": [
+        {
+         "key": "http.method",
+         "value": {
+          "stringValue": "GET"
+         }
+        },
+        {
+         "key": "http.status_code",
+         "value": {
+          "intValue": "500"
+         }
+        }
+       ],
+       "events": []
+      },
+      {
+       "traceId": "5b8efff798038103d269b633813fc60c",
+       "spanId": "a000000000000002",
+       "name": "render cart",
+       "kind": 2,
+       "startTimeUnixNano": "1765000000002000000",
+       "endTimeUnixNano": "1765000000010000000",
+       "attributes": [],
+       "events": [],
+       "parentSpanId": "a000000000000001"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "checkout"
+      }
+     },
+     {
+      "key": "host.name",
+      "value": {
+       "stringValue": "checkout-0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "demo"
+     },
+     "spans": [
+      {
+       "traceId": "5b8efff798038103d269b633813fc60c",
+       "spanId": "b000000000000001",
+       "name": "PlaceOrder",
+       "kind": 2,
+       "startTimeUnixNano": "1765000000012000000",
+       "endTimeUnixNano": "1765000000115000000",
+       "attributes": [
+        {
+         "key": "order.items",
+         "value": {
+          "intValue": "2"
+         }
+        }
+       ],
+       "events": [
+        {
+         "timeUnixNano": "1765000000114000000",
+         "name": "exception",
+         "attributes": [
+          {
+           "key": "exception.type",
+           "value": {
+            "stringValue": "TimeoutError"
+           }
+          }
+         ]
+        }
+       ],
+       "parentSpanId": "a000000000000001",
+       "status": {
+        "code": 2,
+        "message": "stock reservation timed out"
+       }
+      },
+      {
+       "traceId": "5b8efff798038103d269b633813fc60c",
+       "spanId": "b000000000000002",
+       "name": "charge card",
+       "kind": 2,
+       "startTimeUnixNano": "1765000000014000000",
+       "endTimeUnixNano": "1765000000030000000",
+       "attributes": [],
+       "events": [],
+       "parentSpanId": "b000000000000001"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "inventory"
+      }
+     },
+     {
+      "key": "host.name",
+      "value": {
+       "stringValue": "inventory-0"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "demo"
+     },
+     "spans": [
+      {
+       "traceId": "5b8efff798038103d269b633813fc60c",
+       "spanId": "c000000000000001",
+       "name": "ReserveStock sku-1",
+       "kind": 2,
+       "startTimeUnixNano": "1765000000032000000",
+       "endTimeUnixNano": "1765000000112000000",
+       "attributes": [
+        {
+         "key": "thread.name",
+         "value": {
+          "stringValue": "worker-1"
+         }
+        },
+        {
+         "key": "sku",
+         "value": {
+          "stringValue": "sku-1"
+         }
+        }
+       ],
+       "events": [
+        {
+         "timeUnixNano": "1765000000034000000",
+         "name": "LOCK sku-1",
+         "attributes": []
+        },
+        {
+         "timeUnixNano": "1765000000060000000",
+         "name": "BLOCKED sku-2",
+         "attributes": []
+        }
+       ],
+       "parentSpanId": "b000000000000001"
+      },
+      {
+       "traceId": "5b8efff798038103d269b633813fc60c",
+       "spanId": "c000000000000002",
+       "name": "ReserveStock sku-2",
+       "kind": 2,
+       "startTimeUnixNano": "1765000000033000000",
+       "endTimeUnixNano": "1765000000112000000",
+       "attributes": [
+        {
+         "key": "thread.name",
+         "value": {
+          "stringValue": "worker-2"
+         }
+        },
+        {
+         "key": "sku",
+         "value": {
+          "stringValue": "sku-2"
+         }
+        }
+       ],
+       "events": [
+        {
+         "timeUnixNano": "1765000000035000000",
+         "name": "LOCK sku-2",
+         "attributes": []
+        },
+        {
+         "timeUnixNano": "1765000000062000000",
+         "name": "BLOCKED sku-1",
+         "attributes": []
+        }
+       ],
+       "parentSpanId": "b000000000000001"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

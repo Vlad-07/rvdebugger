@@ -9,7 +9,7 @@ the adapter by name or by sniffing.
 from dataclasses import dataclass
 from typing import Callable
 
-from . import chrome
+from . import chrome, jfr, native, otel, perfetto, torch
 
 _SNIFF_BYTES = 4096
 
@@ -66,6 +66,18 @@ def load_trace(path, format=None):
     return adapter.load(path)
 
 
+# Sniffing tries adapters in this order: the more specific Chrome dialect
+# (torch) before plain Chrome JSON, and Perfetto's binary check last.
+register("rvdebugger", native.load, sniff=native.sniff,
+         description="native rvdebugger JSON (TraceEvent lists; tools/gotrace2rvd output)")
+register("torch", torch.load, sniff=torch.sniff,
+         description="torch.profiler / Kineto Chrome JSON, CUDA streams as lanes")
 register("chrome", chrome.load, sniff=chrome.sniff,
-         description="Chrome Trace Event Format JSON (viztracer, torch.profiler, "
-                     "chrome://tracing)")
+         description="Chrome Trace Event Format JSON (viztracer, chrome://tracing, ...)")
+register("otel", otel.load, sniff=otel.sniff,
+         description="OpenTelemetry OTLP JSON / JSON Lines, one plane per service")
+register("jfr", jfr.load, sniff=jfr.sniff,
+         description="Java Flight Recorder, as printed by `jfr print --json`")
+register("perfetto", perfetto.load, sniff=perfetto.sniff,
+         description="Perfetto protobuf (and anything trace_processor reads); "
+                     "needs `pip install perfetto`")

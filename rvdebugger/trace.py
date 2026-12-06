@@ -38,9 +38,9 @@ def _as_event(ev):
     if isinstance(ev, TraceEvent):
         return ev
     kind, lock = (ev_model.COUNTER if ev.get("counter") else ev_model.SPAN), None
-    marker = chrome._LOCK_MARKER.match(ev["name"]) if kind != ev_model.COUNTER else None
+    marker = ev_model.lock_marker(ev["name"]) if kind != ev_model.COUNTER else None
     if marker:
-        kind, lock = chrome._MARKER_KINDS[marker.group(1)], marker.group(2)
+        kind, lock = marker
     return TraceEvent(lane=ev["thread"], name=ev["name"], ts=ev["ts"],
                       dur=ev.get("dur", 0.0), depth=ev.get("depth", 0),
                       vars=ev.get("vars"), kind=kind, group=ev.get("group"),
@@ -80,7 +80,8 @@ def replay_trace(debugger, events, *, min_duration=0.0, max_depth=None,
     and each deadlock found by :func:`~rvdebugger.analysis.analyze_locks` is
     drawn as a red ``DEADLOCK DETECTED`` node linking the two waiting steps.
     Each event's ``group`` is passed through, so groups land on separate
-    planes.
+    planes, and each cross-lane ``links`` entry whose source was drawn
+    becomes an arrow (:meth:`VisualDebugger.add_link`).
 
     Variables: an event's ``vars`` become the step's ``state``, feeding the
     labels and the per-thread watch panel. ``counter`` events draw no step;
@@ -95,6 +96,13 @@ def replay_trace(debugger, events, *, min_duration=0.0, max_depth=None,
 
     pending = defaultdict(dict)  # lane -> counter vars awaiting a step
     steps = {}                   # event index -> drawn StepNode
+    by_id = {}                   # event id -> drawn StepNode
+    waiting = defaultdict(list)  # event id not drawn yet -> [linked StepNode]
+
+    def link(src, dst):
+        if src.thread_id != dst.thread_id:  # same-lane order is the flow line
+            debugger.add_link(src, dst)
+
     for i, ev in enumerate(events):
         if ev.kind == ev_model.COUNTER:
             pending[ev.lane].update(ev.vars or {})
@@ -123,4 +131,13 @@ def replay_trace(debugger, events, *, min_duration=0.0, max_depth=None,
         steps[i] = step
         for earlier in deadlocks_at.get(i, ()):
             _draw_deadlock(step, steps[earlier])
+        for src_id in ev.links:
+            if src_id in by_id:
+                link(by_id[src_id], step)
+            else:  # the cause is drawn later (or filtered out)
+                waiting[src_id].append(step)
+        if ev.id is not None:
+            by_id[ev.id] = step
+            for dst in waiting.pop(ev.id, ()):
+                link(step, dst)
     return len(steps)

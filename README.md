@@ -26,30 +26,68 @@ python examples/deadlock.py   # deadlock: locks acquired in opposite orders
 
 ## Replaying profiler traces
 
-`rvdebugger` can replay **Chrome Trace Event Format** JSON — the format
-emitted by [viztracer](https://github.com/gaogaotiantian/viztracer),
-`torch.profiler`, `chrome://tracing`, and others — as a 3D scene: one lane
-per thread, steps indented by call depth, duration bars, and a `trace_time`
-timeline that scrubs on the recorded event times.
+`rvdebugger` replays recorded traces as a 3D scene: one lane per thread
+(goroutine, CUDA stream, ...), steps indented by call depth, duration bars,
+one plane per process / service, arrows for cross-lane causality, lock pins
+and deadlock markers, and a `trace_time` timeline that scrubs on the recorded
+event times.
 
 ```bash
 python examples/replay_trace.py                                # committed sample: producer + 3 workers
 python examples/replay_trace.py examples/demo_lock_trace.json  # committed sample: locks + detected deadlock
-python examples/replay_trace.py path/to/your_trace.json        # any Chrome trace
+python examples/replay_trace.py path/to/your_trace.json        # format detected from the file
 python examples/replay_trace.py trace.json --format chrome     # force the format
+python examples/replay_trace.py trace.json --min-duration 0.5  # hide events shorter than 0.5 ms
 ```
+
+### Supported formats
+
+| Format (`--format`) | Produce it with | What you get |
+|---|---|---|
+| `chrome` — Chrome Trace Event JSON | viztracer, `chrome://tracing`, most profilers | threads, call depth, args/vars, flows as arrows, [lock markers](#lock-markers) |
+| `torch` — torch.profiler (Kineto) | `prof.export_chrome_trace("t.json")` | host threads plus **one lane per CUDA stream** on a `GPU <n>` plane, launch → kernel arrows |
+| `perfetto` — Perfetto protobuf (`.pftrace`) and anything trace_processor reads | Perfetto / Android system tracing, `perfetto` SDK | threads, processes, slice args, flows; Android ART lock-contention slices become lock waits with their owner |
+| `otel` — OpenTelemetry OTLP JSON / JSON Lines | Collector `file` exporter, OTLP/HTTP JSON | **one plane per service**, arrows for remote parents and span links, span events, error status |
+| `jfr` — Java Flight Recorder | `jfr print --json rec.jfr > rec.json` | sampled stacks as a per-thread flame chart, contended `synchronized` waits with the owning thread, parks, sleeps, I/O |
+| `rvdebugger` — native JSON | `rvdebugger.adapters.native.dump`, `tools/gotrace2rvd` | the event model as-is; Go execution traces via the converter below |
+
+`perfetto` needs `pip install perfetto` (on first use it downloads the
+trace_processor binary pinned to that package; point
+`RVDEBUGGER_TRACE_PROCESSOR` at a local `trace_processor_shell` to avoid that).
+
+**Go execution traces** (`runtime/trace`, `go test -trace`) are binary, so a
+small Go program converts them using the official `golang.org/x/exp/trace`
+reader (traces from Go 1.22+; `go mod tidy` pulls the current
+`golang.org/x/exp`, and Go's automatic toolchain switching fetches whatever Go
+version it requires):
+
+```bash
+cd tools/gotrace2rvd && go mod tidy
+go run . -o trace.rvd.json /path/to/trace.out
+python ../../examples/replay_trace.py trace.rvd.json
+```
+
+Each goroutine is a lane; running / blocked intervals become steps, the
+goroutine that woke (or created) another is an arrow, user regions nest, and
+`trace.Log(ctx, "LOCK", "accounts")` / `"RELEASE"` / `"BLOCKED"` logs drive lock
+pins and deadlock detection (Go traces don't record which mutex a goroutine
+waits on).
 
 Every format is loaded by an adapter (`rvdebugger/adapters/`) into a common
 `TraceEvent` model, so the analyses (lock holding, waits, deadlocks) and the
-3D renderer don't depend on the format. Chrome JSON is the only adapter so far;
-more are tracked in issue #10. Events with a `group` (process, service, host)
-are drawn on their own plane.
+3D renderer don't depend on the format; adding a format means writing one
+`load(path) -> list[TraceEvent]` function and registering it.
 
 ### Getting sample data
 
-Two samples are committed (`examples/demo_trace.json`,
-`examples/demo_lock_trace.json`). To regenerate them, or to record your own
-program:
+Two recorded samples are committed (`examples/demo_trace.json`,
+`examples/demo_lock_trace.json`), plus small synthetic ones for the other
+formats, built in each tool's output shape (`demo_torch_trace.json`,
+`demo_otel_trace.json`, `demo_jfr.json`, `demo_go_trace.rvd.json`,
+`demo_perfetto_trace.pftrace`; regenerate with
+`python examples/make_format_samples.py` and
+`python examples/make_perfetto_trace.py`). To regenerate the recorded ones,
+or to record your own program:
 
 ```bash
 pip install viztracer
@@ -106,9 +144,10 @@ panel in the viewer:
 
 ### Lock markers
 
-The Chrome trace format has no lock semantics, so the replayer recognizes a
-marker convention — instant events named `LOCK <mutex>`, `RELEASE <mutex>`,
-`BLOCKED <mutex>`:
+Most trace formats have no lock semantics, so the replayer recognizes a
+marker convention — events named `LOCK <mutex>`, `RELEASE <mutex>`,
+`BLOCKED <mutex>` (Chrome / Perfetto instants or slices, OTel span events, Go
+`trace.Log` categories). With viztracer:
 
 ```python
 ok = lock.acquire(timeout=0.03)

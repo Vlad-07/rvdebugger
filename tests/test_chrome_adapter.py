@@ -69,7 +69,7 @@ def test_duplicate_thread_names_are_disambiguated(tmp_path):
 
 def test_detect_and_unknown_format(tmp_path):
     chrome = _write(tmp_path, {"traceEvents": []})
-    other = _write(tmp_path, {"resourceSpans": []}, name="otel.json")
+    other = _write(tmp_path, {"someOtherFormat": []}, name="other.json")
     assert adapters.detect(chrome) == "chrome"
     with pytest.raises(ValueError, match="could not detect"):
         load_trace(other)
@@ -85,3 +85,107 @@ def test_committed_samples_load(name):
     assert evs and evs == load_trace(EXAMPLES / name)
     assert [e.ts for e in evs] == sorted(e.ts for e in evs)
     assert not any(e.lane.startswith("Dummy-") for e in evs)
+
+
+def _flow_trace(tmp_path, flow_events):
+    return _write(tmp_path, [
+        {"ph": "M", "name": "thread_name", "pid": 1, "tid": 1, "args": {"name": "cpu"}},
+        {"ph": "M", "name": "thread_name", "pid": 2, "tid": 9, "args": {"name": "gpu"}},
+        {"ph": "X", "name": "outer", "pid": 1, "tid": 1, "ts": 0, "dur": 100},
+        {"ph": "X", "name": "launch", "pid": 1, "tid": 1, "ts": 10, "dur": 5},
+        {"ph": "X", "name": "kernel", "pid": 2, "tid": 9, "ts": 50, "dur": 20},
+        {"ph": "X", "name": "copy", "pid": 2, "tid": 9, "ts": 80, "dur": 5},
+        *flow_events,
+    ])
+
+
+def test_flow_binds_to_innermost_enclosing_slices(tmp_path):
+    evs = {e.name: e for e in load_trace(_flow_trace(tmp_path, [
+        {"ph": "s", "id": 1, "cat": "ac2g", "pid": 1, "tid": 1, "ts": 11},
+        {"ph": "f", "id": 1, "cat": "ac2g", "pid": 2, "tid": 9, "ts": 50, "bp": "e"},
+    ]))}
+    assert evs["launch"].id is not None and evs["outer"].id is None
+    assert evs["kernel"].links == (evs["launch"].id,)
+
+
+def test_flow_without_enclosing_slice_binds_to_the_next_one(tmp_path):
+    evs = {e.name: e for e in load_trace(_flow_trace(tmp_path, [
+        {"ph": "s", "id": 1, "pid": 1, "tid": 1, "ts": 11},
+        {"ph": "f", "id": 1, "pid": 2, "tid": 9, "ts": 75},  # between kernel and copy
+    ]))}
+    assert evs["copy"].links == (evs["launch"].id,)
+
+
+def test_flow_steps_chain_and_ids_stay_unique(tmp_path):
+    evs = {e.name: e for e in load_trace(_flow_trace(tmp_path, [
+        {"ph": "s", "id": 1, "pid": 1, "tid": 1, "ts": 11},
+        {"ph": "t", "id": 1, "pid": 2, "tid": 9, "ts": 55},
+        {"ph": "f", "id": 1, "pid": 2, "tid": 9, "ts": 81},
+        # Same id, different category: a separate flow.
+        {"ph": "s", "id": 1, "cat": "other", "pid": 1, "tid": 1, "ts": 1},
+        {"ph": "f", "id": 1, "cat": "other", "pid": 2, "tid": 9, "ts": 52},
+    ]))}
+    assert set(evs["kernel"].links) == {evs["launch"].id, evs["outer"].id}
+    assert evs["copy"].links == (evs["kernel"].id,)
+    ids = [e.id for e in evs.values() if e.id]
+    assert len(ids) == len(set(ids)) == 3
+
+
+def test_dangling_flow_points_are_ignored(tmp_path):
+    evs = load_trace(_flow_trace(tmp_path, [
+        {"ph": "s", "id": 5, "pid": 1, "tid": 1, "ts": 11},                 # no finish
+        {"ph": "f", "id": 6, "pid": 3, "tid": 3, "ts": 1},                  # unknown thread
+        {"ph": "s", "id": 7, "pid": 2, "tid": 9, "ts": 99},                 # nothing after
+        {"ph": "f", "id": 7, "pid": 2, "tid": 9, "ts": 99},
+    ]))
+    assert all(e.links == () for e in evs)
+
+
+def test_instants_uppercase_phase_and_marker_spans(tmp_path):
+    path = _write(tmp_path, [
+        {"ph": "I", "name": "tick", "pid": 1, "tid": 1, "ts": 1},
+        {"ph": "X", "name": "LOCK m", "pid": 1, "tid": 1, "ts": 2, "dur": 3},
+        {"ph": "C", "name": "LOCK counter", "pid": 1, "tid": 1, "ts": 3, "args": {"v": 1}},
+        {"ph": "C", "name": "mem", "pid": 1, "tid": 1, "ts": 4, "args": {"heap": 1, "rss": 2}},
+    ])
+    tick, lock_span, counter, mem = load_trace(path)
+    assert tick.kind == ev_model.INSTANT
+    assert (lock_span.kind, lock_span.lock, lock_span.dur) == (ev_model.LOCK_ACQUIRE, "m", 3e-6)
+    assert counter.kind == ev_model.COUNTER and counter.lock is None
+    assert mem.vars == {"heap": 1, "rss": 2}
+
+
+def test_unmatched_end_and_missing_metadata(tmp_path):
+    path = _write(tmp_path, [
+        {"ph": "E", "pid": 1, "tid": 1, "ts": 5},          # no matching B
+        {"ph": "B", "name": "open", "pid": 1, "tid": 1, "ts": 6},  # never closed
+        {"ph": "X", "name": "f", "ts": 1, "dur": 1},       # no pid/tid
+    ])
+    (only,) = load_trace(path)
+    assert (only.name, only.lane, only.group) == ("f", "tid-0", "pid-0")
+
+
+@pytest.mark.parametrize("head, expected", [
+    (b'{"traceEvents": []}', True),
+    (b'  \n{"displayTimeUnit": "ms", "traceEvents": [', True),
+    (b'[{"ph": "X"}]', True),
+    (b'[1, 2, 3]', False),
+    (b'{"resourceSpans": []}', False),
+])
+def test_sniff(head, expected):
+    from rvdebugger.adapters import chrome
+    assert chrome.sniff(head) is expected
+
+
+def test_rename_dummy_threads():
+    from rvdebugger.trace import rename_dummy_threads
+    raw = [
+        {"ph": "M", "name": "thread_name", "pid": 1, "tid": 1, "args": {"name": "Dummy-1"}},
+        {"ph": "M", "name": "thread_name", "pid": 1, "tid": 2, "args": {"name": "Dummy-2"}},
+        {"ph": "M", "name": "thread_name", "pid": 1, "tid": 3, "args": {"name": "Dummy-3"}},
+        {"ph": "X", "name": "worker (/a.py:3)", "pid": 1, "tid": 1, "ts": 0, "dur": 9},
+        {"ph": "X", "name": "run (/lib/threading.py:1)", "pid": 1, "tid": 1, "ts": 0, "dur": 99},
+        {"ph": "X", "name": "worker (/a.py:3)", "pid": 1, "tid": 2, "ts": 0, "dur": 9},
+    ]
+    rename_dummy_threads(raw)
+    assert [ev["args"]["name"] for ev in raw[:3]] == ["worker", "worker-2", "Dummy-3"]

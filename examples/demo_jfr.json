@@ -1,0 +1,3025 @@
+{
+ "recording": {
+  "events": [
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.000000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Ledger",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "post",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.005000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.010000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Audit",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "check",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.020000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Ledger",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "post",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.025000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.030000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Audit",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "check",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.040000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Ledger",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "post",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.045000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.050000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Audit",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "check",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.060000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Ledger",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "post",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.065000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.070000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Audit",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "check",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.080000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Ledger",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "post",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.085000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.090000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Audit",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "check",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.100000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Ledger",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "post",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.105000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.110000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Audit",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "check",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.120000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Ledger",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "post",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.125000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.130000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Audit",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "check",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.140000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Ledger",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "post",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.145000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.150000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Audit",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "check",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.160000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Ledger",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "post",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.165000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.170000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Audit",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "check",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.180000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Ledger",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "post",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.185000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.190000+01:00",
+     "sampledThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Audit",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "check",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/lang/Thread",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "java/util/concurrent/ThreadPoolExecutor$Worker",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.205000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.JavaMonitorEnter",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.205000+01:00",
+     "duration": "PT0.18S",
+     "eventThread": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "monitorClass": {
+      "classLoader": null,
+      "name": "com/bank/Account",
+      "package": null,
+      "modifiers": 1,
+      "hidden": false
+     },
+     "previousOwner": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "address": 2130710528,
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.JavaMonitorEnter",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.215000+01:00",
+     "duration": "PT0.175S",
+     "eventThread": {
+      "osName": "pool-1-thread-2",
+      "osThreadId": 103,
+      "javaName": "pool-1-thread-2",
+      "javaThreadId": 22
+     },
+     "monitorClass": {
+      "classLoader": null,
+      "name": "com/bank/Account",
+      "package": null,
+      "modifiers": 1,
+      "hidden": false
+     },
+     "previousOwner": {
+      "osName": "pool-1-thread-1",
+      "osThreadId": 102,
+      "javaName": "pool-1-thread-1",
+      "javaThreadId": 21
+     },
+     "address": 2130714624,
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Transfer",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "run",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.225000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.245000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.265000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.285000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.305000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.325000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.345000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.365000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ExecutionSample",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.385000+01:00",
+     "sampledThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "state": "STATE_RUNNABLE",
+     "stackTrace": {
+      "truncated": false,
+      "frames": [
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Server",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "poll",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       },
+       {
+        "method": {
+         "type": {
+          "classLoader": null,
+          "name": "com/bank/Main",
+          "package": null,
+          "modifiers": 1,
+          "hidden": false
+         },
+         "name": "main",
+         "descriptor": "()V",
+         "modifiers": 1,
+         "hidden": false
+        },
+        "lineNumber": 10,
+        "bytecodeIndex": 0,
+        "type": "JIT compiled"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "jdk.ThreadSleep",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.410000+01:00",
+     "duration": "PT0.05S",
+     "eventThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "time": "PT0.05S",
+     "stackTrace": null
+    }
+   },
+   {
+    "type": "jdk.ThreadPark",
+    "values": {
+     "startTime": "2026-12-06T10:00:00.470000+01:00",
+     "duration": "PT0.031S",
+     "eventThread": {
+      "osName": "main",
+      "osThreadId": 101,
+      "javaName": "main",
+      "javaThreadId": 1
+     },
+     "parkedClass": {
+      "classLoader": null,
+      "name": "java/util/concurrent/locks/ReentrantLock$NonfairSync",
+      "package": null,
+      "modifiers": 1,
+      "hidden": false
+     },
+     "timeout": "PT-0.000000001S",
+     "until": null,
+     "address": 2130747568,
+     "stackTrace": null
+    }
+   }
+  ]
+ }
+}

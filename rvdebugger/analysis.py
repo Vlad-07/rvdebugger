@@ -22,9 +22,11 @@ class LockAnalysis:
     * ``holding`` — indices of non-counter events that happen while their
       lane holds at least one lock (acquire and release markers included).
     * ``waits`` — ``lock_blocked`` event index -> seconds spent waiting
-      (from the start of the enclosing span to the marker), when positive.
+      (the event's own ``dur``, or from the start of the enclosing span to
+      a zero-duration marker), when positive.
     * ``deadlocks`` — ``(later, earlier)`` index pairs of lock waits on two
-      lanes that overlapped while each lane held the lock the other wanted.
+      lanes that overlapped while each lane held the lock the other wanted
+      (a recorded ``owner`` counts as holding it).
     """
 
     holding: set = field(default_factory=set)
@@ -43,18 +45,21 @@ def _holder_during(intervals, start, end):
 def analyze_locks(events):
     """Compute lock holding, wait times, and deadlocks for time-sorted ``events``.
 
-    A wait starts at the enclosing span of the marker (the innermost span
-    still open on that lane), so the marker should be emitted from inside
-    the function that attempts the acquire. Deadlock detection is pairwise:
+    A lock event with ``dur > 0`` is its own wait interval. A zero-duration
+    marker's wait starts at its enclosing span (the innermost span still
+    open on that lane), so the marker should be emitted from inside the
+    function that attempts the acquire. Deadlock detection is pairwise:
     a ``lock_blocked`` wait — or a successful acquire that waited at least
     :data:`CONTENDED_WAIT` — overlapping another lane's wait, where during
-    the overlap each lane held the lock the other was waiting for.
+    the overlap each lane held the lock the other was waiting for. The
+    holder is the event's ``owner`` when recorded, else inferred from
+    ``lock_acquire`` / ``lock_release`` events.
     """
     result = LockAnalysis()
     held = defaultdict(set)    # lane -> lock names currently held
     spans = defaultdict(list)  # lane -> open (start, end) enclosing spans
     holds = defaultdict(list)  # lock -> [lane, acquired_ts, released_ts|None]
-    waits = []                 # (lane, lock, start, end, event index)
+    waits = []                 # (lane, lock, owner, start, end, event index)
 
     for i, ev in enumerate(events):
         if ev.kind == ev_model.COUNTER:
@@ -74,11 +79,14 @@ def analyze_locks(events):
                 result.holding.add(i)
             continue
 
-        wait_start = stack[-1][0] if stack else ev.ts
-        waited = ev.ts - wait_start
+        if ev.dur > 0:  # the event covers the wait itself (JFR, Perfetto slices)
+            wait_start, wait_end = ev.ts, ev.end
+        else:           # a marker at the end of a wait inside its enclosing span
+            wait_start, wait_end = (stack[-1][0] if stack else ev.ts), ev.ts
+        waited = wait_end - wait_start
         if ev.kind == ev_model.LOCK_ACQUIRE:
             held[lane].add(ev.lock)
-            holds[ev.lock].append([lane, ev.ts, None])
+            holds[ev.lock].append([lane, wait_end, None])  # held once the wait ends
         if held[lane]:
             result.holding.add(i)
         if ev.kind == ev_model.LOCK_BLOCKED and waited > 0:
@@ -92,12 +100,15 @@ def analyze_locks(events):
 
         if ev.kind == ev_model.LOCK_BLOCKED or (
                 ev.kind == ev_model.LOCK_ACQUIRE and waited >= CONTENDED_WAIT):
-            for o_lane, o_lock, o_start, o_end, o_idx in waits:
-                overlap = (max(wait_start, o_start), min(ev.ts, o_end))
-                if (o_lane != lane and overlap[0] <= overlap[1]
-                        and _holder_during(holds[ev.lock], *overlap) == o_lane
-                        and _holder_during(holds[o_lock], *overlap) == lane):
+            for o_lane, o_lock, o_owner, o_start, o_end, o_idx in waits:
+                overlap = (max(wait_start, o_start), min(wait_end, o_end))
+                if o_lane == lane or overlap[0] > overlap[1]:
+                    continue
+                # A recorded owner wins; otherwise infer it from acquires.
+                holder = ev.owner or _holder_during(holds[ev.lock], *overlap)
+                o_holder = o_owner or _holder_during(holds[o_lock], *overlap)
+                if holder == o_lane and o_holder == lane:
                     result.deadlocks.append((i, o_idx))
-            waits.append((lane, ev.lock, wait_start, ev.ts, i))
+            waits.append((lane, ev.lock, ev.owner, wait_start, wait_end, i))
 
     return result
